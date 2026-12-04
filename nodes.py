@@ -185,8 +185,6 @@ class AdaptiveFlowSampler:
                cfg, flow_shift, tolerance, max_steps):
         latent_samples, expanded = _fix_latent(model, latent_image)
         noise = comfy.sample.prepare_noise(latent_samples, seed)
-        if expanded:
-            noise = noise.unsqueeze(2)
         # Nominal grid for sample_custom (start sigma / progress
         # total); the adaptive walk picks its own steps.
         sigmas = flow_linear_shift_sigmas(max_steps, flow_shift)
